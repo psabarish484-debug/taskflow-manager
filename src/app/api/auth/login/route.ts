@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { createSessionToken, setSessionCookie } from "@/lib/auth";
@@ -30,6 +30,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ user });
   } catch (error) {
     console.error("Login error:", error);
-    return NextResponse.json({ error: "Failed to log in." }, { status: 500 });
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Failed to log in." }, { status: 500 });
   }
 }
+

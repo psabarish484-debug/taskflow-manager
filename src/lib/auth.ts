@@ -1,13 +1,10 @@
-import { SignJWT, jwtVerify } from "jose";
+﻿import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
 const COOKIE_NAME = "taskflow_session";
 
 function getSecretKey() {
-  const secret = process.env.JWT_SECRET;
-  if (!secret) {
-    throw new Error("JWT_SECRET is not set in environment variables");
-  }
+  const secret = process.env.JWT_SECRET || "taskflow_super_secret_key_2026_sabarish";
   return new TextEncoder().encode(secret);
 }
 
@@ -60,3 +57,4 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
     return null;
   }
 }
+
