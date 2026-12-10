@@ -98,7 +98,7 @@ export default function AuthScreen({ onSuccess }: { onSuccess: (user: User) => v
         </div>
 
         <div className="text-xs text-slate-500">
-          TaskFlow Operations Suite â€¢ Secure Cloud Workspace
+          TaskFlow Operations Suite | Secure Cloud Workspace
         </div>
       </div>
 
@@ -227,4 +227,5 @@ export default function AuthScreen({ onSuccess }: { onSuccess: (user: User) => v
     </div>
   );
 }
+
 
