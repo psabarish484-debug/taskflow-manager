@@ -166,7 +166,7 @@ export default function AuthScreen({ onSuccess }: { onSuccess: (user: User) => v
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Sabarish P"
+                  placeholder="Enter your full name"
                   className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15"
                 />
               </div>
@@ -181,7 +181,7 @@ export default function AuthScreen({ onSuccess }: { onSuccess: (user: User) => v
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@company.com"
+                placeholder="Enter your email address"
                 className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15"
               />
             </div>
