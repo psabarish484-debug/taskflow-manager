@@ -28,9 +28,11 @@ export async function POST(req: NextRequest) {
     await setSessionCookie(token);
 
     return NextResponse.json({ user });
-  } catch (error) {
-    console.error("Login error:", error);
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Failed to log in." }, { status: 500 });
+  } catch (err) {
+    console.error("Login error:", err);
+    const msg = err instanceof Error ? err.message : "Failed to log in.";
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }
+
 

@@ -32,9 +32,11 @@ export async function POST(req: NextRequest) {
     await setSessionCookie(token);
 
     return NextResponse.json({ user }, { status: 201 });
-  } catch (error) {
-    console.error("Register error:", error);
-    return NextResponse.json({ error: "Failed to register account." }, { status: 500 });
+  } catch (err) {
+    console.error("Register error:", err);
+    const msg = err instanceof Error ? err.message : "Failed to create account.";
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }
+
 
